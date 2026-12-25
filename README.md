@@ -180,3 +180,12 @@ are documented in [docs/DESIGN.md](docs/DESIGN.md).
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Verifiability layer (a16z upgrade, 2026-12-24)
+
+`evalkit.verifiability` adds a calibration gate with abstention: sealed
+regression failure blocks adoption, thin evidence abstains instead of
+soft-passing, and certificates are issued only on ADOPT with bounded
+may/may-not claims and expiry. See `docs/a16z-upgrade-2026-12-24.md` for
+the protocol, gates, falsifiers, and limitations. Directional reference:
+a16z Big Ideas 2027 (narrative signal, not evidence).
