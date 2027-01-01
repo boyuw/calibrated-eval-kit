@@ -189,3 +189,18 @@ soft-passing, and certificates are issued only on ADOPT with bounded
 may/may-not claims and expiry. See `docs/a16z-upgrade-2026-12-24.md` for
 the protocol, gates, falsifiers, and limitations. Directional reference:
 a16z Big Ideas 2027 (narrative signal, not evidence).
+
+## Agent runtime & harness layer (wo-agentic-upgrade-1)
+
+`evalkit.agent_runtime` wraps a caller-side judge adapter with typed
+fail-closed boundaries (bool/NaN/unknown-field verdicts raise),
+a hash-chained structured trace, and guardrails — budget, bounded
+deterministic retry, cooperative timeout, idempotency, approval gate —
+plus prompt/config versioning with content hashes. `evalkit.harness`
+adds the adoption loop: golden + negative cases, a hash-locked sealed
+manifest, no-new-violation comparison vs baseline, deterministic
+replay with tamper detection, and a hill-climb threshold proposer that
+tunes on dev records only while the sealed gate
+(`evalkit.verifiability.evaluate_gate`) decides ADOPT / BLOCK /
+ABSTAIN. See [docs/AGENT_RUNTIME.md](docs/AGENT_RUNTIME.md),
+[AGENTS.md](AGENTS.md), and `reports/wo-agentic-1/EVAL_SPEC.md`.
